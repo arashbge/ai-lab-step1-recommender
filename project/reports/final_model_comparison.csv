@@ -1,0 +1,5 @@
+Model,RMSE
+Hybrid,0.88720812375714
+Collaborative Filtering,0.88720812375714
+Movie Average Baseline,0.9827389937822489
+Genre-Based,3.11811919095691
