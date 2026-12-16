@@ -131,7 +131,7 @@
 
 ارتباط مفهومی این تمرین با پروژه پیشنهاددهنده فیلم در این است که سیستم نیز باید گزینه‌های مختلف را ارزیابی کرده و بر اساس معیارهای مشخص، گزینه‌های مناسب‌تر را انتخاب کند.
 
-کد تمرین Nim و مراحل اولیه پروژه در مسیر زیر قرار داشته است:
+کد تمرین Nim و مراحل اولیه پروژه در مسیر زیر قرار دارند:
 
 `weekly-labs/lab03/lab3_nim_and_project_steps.ipynb`
 
@@ -150,7 +150,7 @@
 - شناسایی ژانرهای مورد علاقه کاربر.
 - محاسبه فراوانی ژانرها در فیلم‌های مورد علاقه.
 - شناسایی فیلم‌های مشابه از نظر ژانر.
-- حذف فیلم‌هایی که کاربر قبلاً امتیاز داده است.
+- حذف فیلم‌هایی که کاربر قبلاً به آن‌ها امتیاز داده است.
 - پیشنهاد فیلم‌های محبوب در شرایطی که اطلاعات کافی از کاربر وجود ندارد.
 
 محل پیاده‌سازی:
@@ -221,6 +221,31 @@ RMSE اختلاف پیش‌بینی مدل با امتیاز واقعی کارب
 برای بررسی این موضوع، مقادیر K از 1 تا 15 آزمایش شده‌اند.
 
 نتایج آزمایش نشان دادند که در میان مقادیر بررسی‌شده، K برابر با 15 بهترین RMSE را به دست آورده است.
+
+نتایج آزمایش:
+
+| مقدار K | RMSE |
+|---:|---:|
+| 1 | 1.0749 |
+| 2 | 0.9713 |
+| 3 | 0.9368 |
+| 4 | 0.9191 |
+| 5 | 0.9088 |
+| 6 | 0.9010 |
+| 7 | 0.8973 |
+| 8 | 0.8944 |
+| 9 | 0.8926 |
+| 10 | 0.8909 |
+| 11 | 0.8900 |
+| 12 | 0.8893 |
+| 13 | 0.8883 |
+| 14 | 0.8874 |
+| 15 | 0.8872 |
+
+بهترین مقدار در بازه آزمایش‌شده:
+
+- Best K: 15
+- Best RMSE: 0.8872
 
 نمودار نتایج:
 
@@ -298,6 +323,8 @@ RMSE اختلاف پیش‌بینی مدل با امتیاز واقعی کارب
 - اضافه کردن فیلم جدید.
 - جلوگیری از ثبت شناسه تکراری فیلم.
 
+نتیجه اجرا: تمام تست‌های این بخش با موفقیت انجام شده‌اند.
+
 گزارش تست:
 
 `project/reports/recommender_tests.md`
@@ -312,6 +339,15 @@ RMSE اختلاف پیش‌بینی مدل با امتیاز واقعی کارب
 - مدیریت مقدار نامعتبر K.
 - محاسبه صحیح معیارهای ارزیابی.
 
+نتیجه اجرا: هر 5 تست با موفقیت انجام شده‌اند.
+
+در اجرای تست ارزیابی، نتایج زیر به دست آمدند:
+
+| مدل | RMSE |
+|---|---:|
+| Collaborative Filtering (K=5) | 0.9088 |
+| Baseline | 0.9827 |
+
 گزارش تست:
 
 `project/reports/collaborative_filtering_tests.md`
@@ -323,43 +359,50 @@ RMSE اختلاف پیش‌بینی مدل با امتیاز واقعی کارب
 ```text
 ai-lab-step1-recommender/
 │
+├── .gitignore
+├── README.md
+├── check_env.ipynb
+│
 ├── data/
 │   └── ml-latest-small/
+│       ├── links.csv
 │       ├── movies.csv
 │       ├── ratings.csv
-│       ├── links.csv
 │       ├── tags.csv
 │       └── README.txt
 │
 ├── project/
-│   ├── src/
-│   │   ├── recommender.py
-│   │   ├── collaborative_filtering.py
-│   │   ├── hybrid_recommender.py
-│   │   ├── evaluate_models.py
-│   │   ├── tune_hybrid_weights.py
-│   │   ├── final_evaluation.py
-│   │   ├── plot_k_results.py
-│   │   ├── test_recommender.py
-│   │   └── test_collaborative_filtering.py
-│   │
 │   ├── notebooks/
 │   │   ├── recommender_challenge.ipynb
 │   │   └── recommender_collaborative.ipynb
 │   │
-│   └── reports/
-│       ├── collaborative_filtering_tests.md
-│       ├── final_model_comparison.csv
-│       ├── hybrid_weight_experiment.csv
-│       ├── k_tuning_experiment.md
-│       ├── model_comparison.csv
-│       ├── recommender_tests.md
-│       ├── risks.md
-│       └── rmse_by_k.png
+│   ├── reports/
+│   │   ├── collaborative_filtering_tests.md
+│   │   ├── final_model_comparison.csv
+│   │   ├── hybrid_weight_experiment.csv
+│   │   ├── k_tuning_experiment.md
+│   │   ├── model_comparison.csv
+│   │   ├── recommender_tests.md
+│   │   ├── risks.md
+│   │   └── rmse_by_k.png
+│   │
+│   └── src/
+│       ├── collaborative_filtering.py
+│       ├── evaluate_models.py
+│       ├── final_evaluation.py
+│       ├── hybrid_recommender.py
+│       ├── plot_k_results.py
+│       ├── recommender.py
+│       ├── test_collaborative_filtering.py
+│       ├── test_recommender.py
+│       └── tune_hybrid_weights.py
 │
-├── check_env.ipynb
-├── README.md
-└── .gitignore
+└── weekly-labs/
+    ├── lab03/
+    │   └── lab3_nim_and_project_steps.ipynb
+    │
+    └── lab05/
+        └── lab5_recommender_clustering.ipynb
 ```
 
 ### توضیح پوشه‌ها
@@ -370,6 +413,7 @@ ai-lab-step1-recommender/
 | `project/src/` | کدهای اصلی سیستم پیشنهاددهنده، تست‌ها و اسکریپت‌های ارزیابی |
 | `project/notebooks/` | آزمایش‌ها و توسعه‌های مرتبط با پروژه |
 | `project/reports/` | گزارش آزمایش‌ها، نتایج و تحلیل ریسک |
+| `weekly-labs/` | نگهداری تمرین‌های آزمایشگاهی درس |
 | `check_env.ipynb` | بررسی اولیه محیط اجرای برنامه |
 | `.gitignore` | مشخص کردن فایل‌ها و پوشه‌هایی که نباید در Git ثبت شوند |
 
@@ -384,12 +428,6 @@ pip install pandas numpy scikit-learn matplotlib
 ```
 
 دستورات زیر باید از مسیر اصلی مخزن اجرا شوند.
-
-### اجرای سیستم Genre-Based
-
-```bash
-python -m project.src.recommender
-```
 
 ### اجرای Collaborative Filtering
 
@@ -421,11 +459,13 @@ python -m project.src.tune_hybrid_weights
 python -m project.src.final_evaluation
 ```
 
-### اجرای تست‌ها
+### اجرای تست‌های Genre-Based Recommender
 
 ```bash
 python -m project.src.test_recommender
 ```
+
+### اجرای تست‌های Collaborative Filtering
 
 ```bash
 python -m project.src.test_collaborative_filtering

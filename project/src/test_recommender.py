@@ -1,6 +1,6 @@
 
 import pandas as pd
-from recommender import MovieRecommender
+from project.src.recommender import MovieRecommender
 
 # بارگذاری داده‌ها
 movies = pd.read_csv("data/ml-latest-small/movies.csv")

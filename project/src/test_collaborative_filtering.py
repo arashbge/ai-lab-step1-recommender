@@ -5,7 +5,7 @@
 
 import pandas as pd
 
-from collaborative_filtering import CollaborativeFilteringRecommender
+from project.src.collaborative_filtering import CollaborativeFilteringRecommender
 
 
 # 1. Load Dataset
