@@ -1,9 +1,10 @@
 
 # ==========================================
 # Nim Game Animation
-# Minimax + Alpha-Beta + Move Ordering
+# Smart Player A vs Random Player B
 # ==========================================
 
+import random
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 
@@ -13,13 +14,10 @@ import matplotlib.animation as animation
 # ==========================================
 
 def moves(state):
-
     possible_moves = []
 
     for heap_index in range(3):
-
         for stones in range(1, state[heap_index] + 1):
-
             new_state = list(state)
             new_state[heap_index] -= stones
 
@@ -31,84 +29,85 @@ def moves(state):
 
 
 def is_terminal(state):
-
     return all(stones == 0 for stones in state)
 
 
 # ==========================================
-# Alpha-Beta with Move Ordering
+# Alpha-Beta Algorithm
 # ==========================================
 
 def alpha_beta(state, maximizing_player, alpha, beta):
 
     if is_terminal(state):
-
         if maximizing_player:
-            return -1, None
-        else:
-            return 1, None
+            return -1
+        return 1
 
     possible_moves = moves(state)
 
-    # Move Ordering:
-    # Try removing more stones first
-
+    # Move Ordering: larger moves first
     possible_moves.sort(
         key=lambda item: item[1][1],
         reverse=True
     )
 
     if maximizing_player:
-
         best_score = float("-inf")
-        best_move = None
 
         for new_state, move in possible_moves:
-
-            score, _ = alpha_beta(
-                new_state,
-                False,
-                alpha,
-                beta
+            score = alpha_beta(
+                new_state, False, alpha, beta
             )
 
-            if score > best_score:
-
-                best_score = score
-                best_move = move
-
+            best_score = max(best_score, score)
             alpha = max(alpha, best_score)
 
             if beta <= alpha:
                 break
 
-        return best_score, best_move
+        return best_score
 
     else:
-
         best_score = float("inf")
-        best_move = None
 
         for new_state, move in possible_moves:
-
-            score, _ = alpha_beta(
-                new_state,
-                True,
-                alpha,
-                beta
+            score = alpha_beta(
+                new_state, True, alpha, beta
             )
 
-            if score < best_score:
-
-                best_score = score
-                best_move = move
-
+            best_score = min(best_score, score)
             beta = min(beta, best_score)
 
             if beta <= alpha:
                 break
 
-        return best_score, best_move
+        return best_score
+
+
+# ==========================================
+# Smart Player A
+# ==========================================
+
+def best_move(state):
+    best_score = float("-inf")
+    selected_state = None
+    selected_move = None
+
+    for new_state, move in moves(state):
+
+        score = alpha_beta(
+            new_state,
+            False,
+            float("-inf"),
+            float("inf")
+        )
+
+        if score > best_score:
+            best_score = score
+            selected_state = new_state
+            selected_move = move
+
+    return selected_state, selected_move
 
 
 # ==========================================
@@ -117,44 +116,47 @@ def alpha_beta(state, maximizing_player, alpha, beta):
 
 def generate_game(initial_state):
 
-    state = initial_state
+    random.seed(42)
 
-    current_player = True
+    state = initial_state
+    current_player = "A"
     history = []
 
     history.append({
         "state": state,
-        "player": 0,
+        "player": None,
         "move": None
     })
 
     while not is_terminal(state):
 
-        score, best_move = alpha_beta(
-            state,
-            current_player,
-            float("-inf"),
-            float("inf")
-        )
+        if current_player == "A":
 
-        heap_index, stones = best_move
+            new_state, selected_move = best_move(state)
 
-        new_state = list(state)
-        new_state[heap_index] -= stones
+        else:
 
-        state = tuple(new_state)
+            selected_state, selected_move = random.choice(
+                moves(state)
+            )
 
-        player_number = 1 if current_player else 2
+            new_state = selected_state
 
         history.append({
-            "state": state,
-            "player": player_number,
-            "move": best_move
+            "state": new_state,
+            "player": current_player,
+            "move": selected_move
         })
 
-        current_player = not current_player
+        state = new_state
 
-    return history
+        current_player = (
+            "B" if current_player == "A" else "A"
+        )
+
+    winner = "B" if current_player == "A" else "A"
+
+    return history, winner
 
 
 # ==========================================
@@ -163,7 +165,7 @@ def generate_game(initial_state):
 
 initial_state = (3, 4, 5)
 
-game_history = generate_game(initial_state)
+game_history, winner = generate_game(initial_state)
 
 
 # ==========================================
@@ -183,23 +185,17 @@ def update(frame):
     player = data["player"]
     move = data["move"]
 
-    # Draw heaps
-
     ax.bar(
         ["Heap 1", "Heap 2", "Heap 3"],
         state
     )
 
     ax.set_ylim(0, max(initial_state) + 2)
-
     ax.set_ylabel("Number of Stones")
 
-    ax.set_title("Nim Game - AI vs AI")
-
-    # Display stone counts
+    ax.set_title("Nim Game - Smart A vs Random B")
 
     for index, value in enumerate(state):
-
         ax.text(
             index,
             value + 0.1,
@@ -208,15 +204,13 @@ def update(frame):
             fontsize=12
         )
 
-    # Display current move
-
     if frame == 0:
 
         message = "Initial Game State"
 
     elif is_terminal(state):
 
-        message = "Player {} Wins!".format(3 - player)
+        message = "Game Over! Winner: Player " + winner
 
     else:
 
@@ -250,7 +244,6 @@ game_animation = animation.FuncAnimation(
 )
 
 plt.tight_layout()
-
 plt.show()
 
 
@@ -261,13 +254,6 @@ plt.show()
 print("\n========== GAME SUMMARY ==========")
 
 print("Initial State:", initial_state)
-
 print("Total Moves:", len(game_history) - 1)
-
 print("Final State:", game_history[-1]["state"])
-
-last_player = game_history[-1]["player"]
-
-winner = 3 - last_player
-
 print("Winner: Player", winner)

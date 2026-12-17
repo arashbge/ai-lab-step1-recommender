@@ -1,0 +1,96 @@
+========== NIM DATA ANALYSIS ==========
+
+1. DATASET SHAPE
+(200, 11)
+
+2. MISSING VALUES
+game               0
+p1                 0
+p2                 0
+p3                 0
+total              0
+nim_sum            0
+first_wins         0
+nodes_minimax      0
+nodes_alphabeta    0
+moves              0
+winner             0
+dtype: int64
+
+TOTAL MISSING VALUES
+0
+
+3. DUPLICATE ROWS
+0
+
+4. DATA TYPES
+game               int64
+p1                 int64
+p2                 int64
+p3                 int64
+total              int64
+nim_sum            int64
+first_wins          bool
+nodes_minimax      int64
+nodes_alphabeta    int64
+moves              int64
+winner               str
+dtype: object
+
+5. DESCRIPTIVE STATISTICS
+             game          p1          p2          p3       total     nim_sum  nodes_minimax  nodes_alphabeta       moves
+count  200.000000  200.000000  200.000000  200.000000  200.000000  200.000000   2.000000e+02       200.000000  200.000000
+mean   100.500000    2.515000    2.515000    2.465000    7.495000    3.165000   5.569847e+04      4287.115000    4.600000
+std     57.879185    1.173311    1.093505    1.159958    2.112412    2.014464   1.774671e+05      9700.554505    1.256141
+min      1.000000    1.000000    1.000000    1.000000    3.000000    0.000000   1.600000e+01        12.000000    3.000000
+25%     50.750000    1.000000    2.000000    1.000000    6.000000    1.750000   4.470000e+02       183.500000    3.000000
+50%    100.500000    2.000000    3.000000    2.000000    7.500000    3.000000   3.074000e+03       576.500000    5.000000
+75%    150.250000    4.000000    3.000000    4.000000    9.000000    5.000000   2.065200e+04      3324.000000    5.000000
+max    200.000000    4.000000    4.000000    4.000000   12.000000    7.000000   1.176106e+06     45651.000000    9.000000
+
+6. STATISTICAL MEASURES
+           total   nim_sum  nodes_minimax  nodes_alphabeta     moves
+mean    7.495000  3.165000   5.569847e+04     4.287115e+03  4.600000
+var     4.462286  4.058065   3.149456e+10     9.410076e+07  1.577889
+std     2.112412  2.014464   1.774671e+05     9.700555e+03  1.256141
+median  7.500000  3.000000   3.074000e+03     5.765000e+02  5.000000
+
+7. FIRST PLAYER WINNING POSITIONS (%)
+91.5
+
+8. NIM-SUM AND FIRST-WINS AGREEMENT (%)
+100.0
+
+9. ALPHA-BETA NODES AS PERCENTAGE OF MINIMAX (%)
+7.697
+
+NODE REDUCTION (%)
+92.303
+
+10. SMART PLAYER A WINS
+198
+
+SMART PLAYER A WIN RATE AGAINST RANDOM B (%)
+99.0
+
+11. PLAYER A WIN RATE BY TOTAL STONES (%)
+total
+3     100.00
+4     100.00
+5     100.00
+6      93.75
+7     100.00
+8     100.00
+9     100.00
+10    100.00
+11    100.00
+12    100.00
+Name: A_win, dtype: float64
+
+12. CORRELATION MATRIX
+                 total  nodes_minimax  nodes_alphabeta
+total            1.000          0.539            0.614
+nodes_minimax    0.539          1.000            0.548
+nodes_alphabeta  0.614          0.548            1.000
+
+Analysis completed successfully.

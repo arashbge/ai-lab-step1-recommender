@@ -21,6 +21,7 @@ def moves(state):
     possible_moves = []
 
     for heap_index in range(3):
+
         for stones in range(1, state[heap_index] + 1):
 
             new_state = list(state)
@@ -48,10 +49,11 @@ def minimax(state, maximizing_player, counter):
     counter[0] += 1
 
     if is_terminal(state):
+
         if maximizing_player:
             return -1, None
-        else:
-            return 1, None
+
+        return 1, None
 
     possible_moves = moves(state)
 
@@ -63,10 +65,13 @@ def minimax(state, maximizing_player, counter):
         for new_state, move in possible_moves:
 
             score, _ = minimax(
-                new_state, False, counter
+                new_state,
+                False,
+                counter
             )
 
             if score > best_score:
+
                 best_score = score
                 best_move = move
 
@@ -80,10 +85,13 @@ def minimax(state, maximizing_player, counter):
         for new_state, move in possible_moves:
 
             score, _ = minimax(
-                new_state, True, counter
+                new_state,
+                True,
+                counter
             )
 
             if score < best_score:
+
                 best_score = score
                 best_move = move
 
@@ -106,12 +114,15 @@ def alpha_beta(
     counter[0] += 1
 
     if is_terminal(state):
+
         if maximizing_player:
             return -1, None
-        else:
-            return 1, None
+
+        return 1, None
 
     possible_moves = moves(state)
+
+    # Move Ordering
 
     if move_ordering:
 
@@ -138,6 +149,7 @@ def alpha_beta(
             )
 
             if score > best_score:
+
                 best_score = score
                 best_move = move
 
@@ -165,6 +177,7 @@ def alpha_beta(
             )
 
             if score < best_score:
+
                 best_score = score
                 best_move = move
 
@@ -189,6 +202,7 @@ def run_experiments(number_of_games=200):
     for game_number in range(1, number_of_games + 1):
 
         # Generate a random initial state
+
         initial_state = (
             random.randint(1, 4),
             random.randint(1, 4),
@@ -196,6 +210,7 @@ def run_experiments(number_of_games=200):
         )
 
         # Minimax
+
         minimax_counter = [0]
 
         minimax_score, minimax_move = minimax(
@@ -204,7 +219,8 @@ def run_experiments(number_of_games=200):
             minimax_counter
         )
 
-        # Alpha-Beta
+        # Alpha-Beta without Move Ordering
+
         alpha_beta_counter = [0]
 
         alpha_beta_score, alpha_beta_move = alpha_beta(
@@ -217,6 +233,7 @@ def run_experiments(number_of_games=200):
         )
 
         # Alpha-Beta with Move Ordering
+
         ordered_counter = [0]
 
         ordered_score, ordered_move = alpha_beta(
@@ -229,26 +246,35 @@ def run_experiments(number_of_games=200):
         )
 
         # Check whether all algorithms agree
+
         same_result = (
             minimax_score == alpha_beta_score
             == ordered_score
         )
 
         results.append({
+
             "Game": game_number,
+
             "Heap_1": initial_state[0],
             "Heap_2": initial_state[1],
             "Heap_3": initial_state[2],
+
             "Minimax_Score": minimax_score,
             "Minimax_Nodes": minimax_counter[0],
+
             "AlphaBeta_Score": alpha_beta_score,
             "AlphaBeta_Nodes": alpha_beta_counter[0],
+
             "Ordered_Score": ordered_score,
             "Ordered_Nodes": ordered_counter[0],
+
             "Same_Result": same_result
+
         })
 
         if game_number % 20 == 0:
+
             print(
                 "Completed:",
                 game_number,
@@ -266,8 +292,7 @@ def run_experiments(number_of_games=200):
 def save_results(results):
 
     output_path = os.path.join(
-        "weekly-labs",
-        "lab04",
+        os.path.dirname(__file__),
         "nim_200_experiments.csv"
     )
 
@@ -336,14 +361,18 @@ def analyze_results(results):
     )
 
     minimax_reduction = (
-        (statistics.mean(minimax_nodes)
-         - statistics.mean(alpha_beta_nodes))
+        (
+            statistics.mean(minimax_nodes)
+            - statistics.mean(alpha_beta_nodes)
+        )
         / statistics.mean(minimax_nodes)
     ) * 100
 
     ordering_reduction = (
-        (statistics.mean(alpha_beta_nodes)
-         - statistics.mean(ordered_nodes))
+        (
+            statistics.mean(alpha_beta_nodes)
+            - statistics.mean(ordered_nodes)
+        )
         / statistics.mean(alpha_beta_nodes)
     ) * 100
 
