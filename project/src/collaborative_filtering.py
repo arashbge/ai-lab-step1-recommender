@@ -21,27 +21,38 @@ class CollaborativeFilteringRecommender:
         test_size=0.2,
         random_state=42,
         train_df=None,
-        test_df=None
+        test_df=None,
+        validation_df=None
     ):
 
         self.ratings = ratings.copy()
 
-        # Use provided Train and Test datasets
-        if train_df is not None and test_df is not None:
+        # Use provided Train, Validation and Test datasets
+        if (
+            train_df is not None
+            and test_df is not None
+            and validation_df is not None
+        ):
+            self.train = train_df.copy()
+            self.validation = validation_df.copy()
+            self.test = test_df.copy()
 
+        # Use provided Train and Test datasets
+        elif train_df is not None and test_df is not None:
             self.train = train_df.copy()
             self.test = test_df.copy()
+            self.validation = None
 
         # Otherwise, split the dataset automatically
         else:
-
             self.train, self.test = train_test_split(
                 self.ratings,
                 test_size=test_size,
                 random_state=random_state
             )
+            self.validation = None
 
-        # Create User-Item Matrix
+        # Create User-Item Matrix using Training Data
         self.matrix = self.train.pivot(
             index="userId",
             columns="movieId",
@@ -143,7 +154,7 @@ class CollaborativeFilteringRecommender:
         # Keep prediction within valid rating range
         return np.clip(prediction, 0.5, 5)
 
-    # 3. Evaluate Model
+    # 3. Evaluate Model using Test Data
     def evaluate(self, k=5):
 
         actual_ratings = []
@@ -156,7 +167,6 @@ class CollaborativeFilteringRecommender:
             movie_id = int(row["movieId"])
             actual = row["rating"]
 
-            # Collaborative Filtering Prediction
             predicted = self.predict_rating(
                 user_id,
                 movie_id,
@@ -173,7 +183,6 @@ class CollaborativeFilteringRecommender:
             predicted_ratings.append(predicted)
             baseline_predictions.append(baseline)
 
-        # Calculate RMSE
         cf_rmse = np.sqrt(
             mean_squared_error(
                 actual_ratings,
@@ -189,7 +198,6 @@ class CollaborativeFilteringRecommender:
         )
 
         print("\n========== MODEL EVALUATION ==========")
-
         print("Total Test Ratings:", len(self.test))
         print("K Value:", k)
 
@@ -210,8 +218,13 @@ class CollaborativeFilteringRecommender:
 
         return cf_rmse, baseline_rmse
 
-    # 4. Find Best K
+    # 4. Find Best K Using Validation Data
     def tune_k(self, k_values=range(1, 16)):
+
+        if self.validation is None:
+            raise ValueError(
+                "Validation data is required for K tuning."
+            )
 
         print("\n========== K VALUE EXPERIMENT ==========")
 
@@ -221,7 +234,7 @@ class CollaborativeFilteringRecommender:
 
             predictions = []
 
-            for _, row in self.test.iterrows():
+            for _, row in self.validation.iterrows():
 
                 prediction = self.predict_rating(
                     int(row["userId"]),
@@ -233,7 +246,7 @@ class CollaborativeFilteringRecommender:
 
             rmse = np.sqrt(
                 mean_squared_error(
-                    self.test["rating"],
+                    self.validation["rating"],
                     predictions
                 )
             )
@@ -242,14 +255,13 @@ class CollaborativeFilteringRecommender:
 
             print(f"K = {k:2d} | RMSE = {rmse:.4f}")
 
-        # Find best K
         best_k, best_rmse = min(
             k_results,
             key=lambda x: x[1]
         )
 
         print("\nBest K:", best_k)
-        print("Best RMSE:", round(best_rmse, 4))
+        print("Best Validation RMSE:", round(best_rmse, 4))
 
         return k_results
 
@@ -265,9 +277,30 @@ def main():
         "data/ml-latest-small/ratings.csv"
     )
 
+    # Split Dataset into Train, Validation and Test
+    train_val, test_df = train_test_split(
+        ratings,
+        test_size=0.2,
+        random_state=42
+    )
+
+    train_df, validation_df = train_test_split(
+        train_val,
+        test_size=0.2,
+        random_state=42
+    )
+
+    print("\n========== DATASET SPLIT ==========")
+    print("Training Ratings:", len(train_df))
+    print("Validation Ratings:", len(validation_df))
+    print("Testing Ratings:", len(test_df))
+
     # Create Recommender
     recommender = CollaborativeFilteringRecommender(
-        ratings
+        ratings,
+        train_df=train_df,
+        validation_df=validation_df,
+        test_df=test_df
     )
 
     # Test One Prediction
@@ -278,19 +311,24 @@ def main():
         int(sample["movieId"])
     )
 
-    print("========== SAMPLE PREDICTION ==========")
+    print("\n========== SAMPLE PREDICTION ==========")
     print("User ID:", int(sample["userId"]))
     print("Movie ID:", int(sample["movieId"]))
     print("Actual Rating:", sample["rating"])
     print("Predicted Rating:", round(predicted, 2))
 
-    # Evaluate Model
-    recommender.evaluate(k=5)
+    # Tune K using Validation Data
+    k_results = recommender.tune_k(range(1, 16))
 
-    # Tune K
-    recommender.tune_k(range(1, 16))
+    # Find Best K
+    best_k, best_validation_rmse = min(
+        k_results,
+        key=lambda x: x[1]
+    )
+
+    # Final Evaluation using Test Data
+    recommender.evaluate(k=best_k)
 
 
-# Run Main Program
 if __name__ == "__main__":
     main()

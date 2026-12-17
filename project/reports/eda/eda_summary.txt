@@ -1,0 +1,19 @@
+
+MOVIE RECOMMENDER SYSTEM - EDA SUMMARY
+
+Dataset:
+MovieLens Latest Small
+
+Users: 610
+Rated Movies: 9724
+Total Ratings: 100836
+
+Average Rating: 3.502
+Rating Standard Deviation: 1.043
+
+Data Sparsity: 98.30%
+
+Date Range:
+1996-03-29 18:36:55 to 2018-09-24 14:27:30
+
+EDA completed successfully.

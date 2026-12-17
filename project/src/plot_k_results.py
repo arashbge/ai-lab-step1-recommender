@@ -1,20 +1,20 @@
 
 import matplotlib.pyplot as plt
 
-# Results from the updated K experiment
+# Results from the Validation experiment
 k_values = list(range(1, 16))
 
 rmse_values = [
-    1.0749, 0.9713, 0.9368,
-    0.9191, 0.9088, 0.9010,
-    0.8973, 0.8944, 0.8926,
-    0.8909, 0.8900, 0.8893,
-    0.8883, 0.8874, 0.8872
+    1.0737, 0.9723, 0.9351,
+    0.9180, 0.9073, 0.9009,
+    0.8975, 0.8949, 0.8929,
+    0.8905, 0.8893, 0.8882,
+    0.8879, 0.8874, 0.8870
 ]
 
-# Best K
+# Best K based on Validation RMSE
 best_k = 15
-best_rmse = 0.8872
+best_rmse = 0.8870
 
 # Create the chart
 plt.figure(figsize=(9, 5))
@@ -23,7 +23,7 @@ plt.plot(
     k_values,
     rmse_values,
     marker="o",
-    label="RMSE"
+    label="Validation RMSE"
 )
 
 # Highlight the best K
@@ -35,9 +35,9 @@ plt.scatter(
     label=f"Best K = {best_k}"
 )
 
-plt.title("RMSE by Number of Neighbors (K)")
+plt.title("Validation RMSE by Number of Neighbors (K)")
 plt.xlabel("Number of Neighbors (K)")
-plt.ylabel("RMSE")
+plt.ylabel("Validation RMSE")
 
 plt.xticks(k_values)
 plt.grid(True)
@@ -53,4 +53,4 @@ plt.savefig(
 
 plt.close()
 
-print("Updated chart saved successfully!")
+print("Updated validation RMSE chart saved successfully!")
