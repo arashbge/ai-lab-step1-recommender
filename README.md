@@ -602,7 +602,6 @@ ai-lab-step1-recommender/
 │       ├── k_tuning_experiment.md
 │       ├── model_comparison.csv
 │       ├── recommender_tests.md
-│       ├── risks.md
 │       └── rmse_by_k.png
 │
 ├── weekly-labs/
