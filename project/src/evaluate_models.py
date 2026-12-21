@@ -10,7 +10,6 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
 
-from project.src.recommender import MovieRecommender
 from project.src.collaborative_filtering import CollaborativeFilteringRecommender
 from project.src.hybrid_recommender import HybridRecommender
 
@@ -48,11 +47,6 @@ print("Testing Ratings:", len(test_df))
 # ==========================================
 # 3. Create Models
 # ==========================================
-
-genre_model = MovieRecommender(
-    train_df,
-    movies
-)
 
 cf_model = CollaborativeFilteringRecommender(
     ratings,
