@@ -575,76 +575,68 @@ RMSE اختلاف پیش‌بینی مدل با امتیاز واقعی کارب
 ```text
 ai-lab-step1-recommender/
 │
-├── data/
-│   └── ml-latest-small/
-│       ├── movies.csv
-│       ├── ratings.csv
-│       ├── links.csv
-│       ├── tags.csv
-│       └── README.txt
+├── data/ml-latest-small/
+│   ├── movies.csv              # اطلاعات و ژانر فیلم‌ها
+│   ├── ratings.csv             # امتیاز کاربران
+│   ├── tags.csv                # برچسب‌های کاربران
+│   ├── links.csv               # شناسه‌های IMDb و TMDb
+│   └── README.txt              # توضیحات و مجوز دیتاست
 │
 ├── project/
 │   ├── src/
-│   │   ├── recommender.py
-│   │   ├── collaborative_filtering.py
-│   │   ├── hybrid_recommender.py
-│   │   ├── evaluate_models.py
-│   │   ├── exploratory_data_analysis.py
-│   │   ├── tune_hybrid_weights.py
-│   │   ├── final_evaluation.py
-│   │   ├── plot_k_results.py
-│   │   ├── test_recommender.py
-│   │   └── test_collaborative_filtering.py
-│   │
-│   ├── notebooks/
-│   │   └── recommender_collaborative.ipynb
+│   │   ├── recommender.py                   # پیشنهاد بر اساس ژانر
+│   │   ├── collaborative_filtering.py       # فیلتر مشارکتی
+│   │   ├── hybrid_recommender.py            # مدل ترکیبی
+│   │   ├── demo.py                          # دمو برای یک کاربر
+│   │   ├── exploratory_data_analysis.py     # تحلیل اکتشافی داده
+│   │   ├── tune_hybrid_weights.py           # تنظیم وزن‌ها
+│   │   ├── final_evaluation.py              # ارزیابی نهایی
+│   │   ├── plot_k_results.py                # نمودار RMSE بر حسب K
+│   │   ├── test_recommender.py              # آزمایش پیشنهاد ژانری
+│   │   └── test_collaborative_filtering.py  # تست فیلتر مشارکتی
 │   │
 │   └── reports/
 │       ├── eda/
-│       │   ├── eda_summary.txt
-│       │   ├── genre_analysis.csv
-│       │   ├── genre_average_ratings.png
-│       │   ├── genre_rating_counts.png
-│       │   ├── rating_distribution.png
-│       │   ├── top_10_movies.csv
-│       │   ├── top_10_movies.png
-│       │   ├── yearly_ratings.csv
-│       │   └── yearly_ratings.png
-│       │
-│       ├── collaborative_filtering_tests.md
-│       ├── environment_change_comparison.md
-│       ├── final_model_comparison.csv
-│       ├── hybrid_weight_experiment.csv
-│       ├── k_tuning_experiment.md
-│       ├── model_comparison.csv
-│       ├── recommender_tests.md
-│       └── rmse_by_k.png
+│       │   ├── eda_summary.txt              # خلاصه تحلیل
+│       │   ├── genre_analysis.csv           # آمار ژانرها
+│       │   ├── genre_average_ratings.png    # میانگین امتیاز ژانرها
+│       │   ├── genre_rating_counts.png      # تعداد امتیاز ژانرها
+│       │   ├── rating_distribution.png      # توزیع امتیازها
+│       │   ├── top_10_movies.csv            # جدول ده فیلم پررأی
+│       │   ├── top_10_movies.png            # نمودار ده فیلم پررأی
+│       │   ├── yearly_ratings.csv           # جدول امتیازهای سالانه
+│       │   └── yearly_ratings.png           # نمودار امتیازهای سالانه
+│       ├── collaborative_filtering_tests.md # گزارش تست فیلتر مشارکتی
+│       ├── environment_change_comparison.md # اثر تغییر سلیقه
+│       ├── final_model_comparison.csv       # مقایسه نهایی مدل‌ها
+│       ├── hybrid_weight_experiment.csv     # نتایج تنظیم وزن‌ها
+│       ├── k_tuning_experiment.md           # گزارش تنظیم K
+│       ├── recommender_tests.md             # گزارش تست پیشنهاد ژانری
+│       └── rmse_by_k.png                    # نمودار تنظیم K
 │
 ├── weekly-labs/
+│   ├── lab01/
+│   │   └── lab1_vacuum_agent.ipynb          # عامل جاروبرقی
+│   ├── lab02/
+│   │   └── lab2_search.ipynb                # BFS، DFS و A*
 │   ├── lab03/
-│   │   ├── lab3_nim_and_project_steps.ipynb
-│   │   └── data/
-│   │       ├── ml-latest-small.zip
-│   │       └── ml-latest-small/
-│   │
+│   │   └── lab3_nim_and_project_steps.ipynb # Nim و تحلیل MovieLens
 │   ├── lab04/
-│   │   ├── lab4_nim_ml_sklearn .ipynb
-│   │   ├── nim_experiment_report.md
-│   │   ├── nim_minimax_alphabeta.py
-│   │   ├── nim_smart_vs_random.py
-│   │   ├── nim_smart_vs_smart.csv
-│   │   └── nim_smart_vs_smart.py
-│   │
+│   │   ├── lab4_nim_ml_sklearn .ipynb       # یادگیری ماشین روی Nim
+│   │   ├── nim_minimax_alphabeta.py         # Minimax و Alpha-Beta
+│   │   ├── nim_smart_vs_random.py           # هوشمند در برابر تصادفی
+│   │   ├── nim_smart_vs_smart.py            # هوشمند در برابر هوشمند
+│   │   ├── nim_smart_vs_smart.csv           # نتایج بازی‌ها
+│   │   └── nim_experiment_report.md         # گزارش آزمایش
 │   └── lab05/
-│       ├── food_ratings.csv
-│       └── lab5_recommender_clustering.ipynb
+│       ├── lab5_recommender_clustering.ipynb # پیشنهاد غذا و خوشه‌بندی
+│       └── food_ratings.csv                  # داده امتیاز غذاها
 │
-├── notes/
-│   └── risks.md
-│
-├── check_env.ipynb
-├── README.md
-└── .gitignore
+├── notes/risks.md              # معیارها و ریسک‌ها
+├── check_env.ipynb             # بررسی محیط اجرا
+├── requirements.txt            # کتابخانه‌های لازم
+├── .gitignore                  # فایل‌های نادیده‌گرفته‌شده در Git
+└── README.md                   # مستندات اصلی
 ```
 
 ### توضیح پوشه‌ها
@@ -750,9 +742,9 @@ python -m project.src.test_collaborative_filtering
 
 ## ۱۶. نحوه انجام پروژه
 
-این پروژه در چارچوب درس هوش مصنوعی و با موضوع سیستم پیشنهاددهنده فیلم انجام شده است.
+این پروژه در چارچوب درس آزمایشگاه هوش مصنوعی و با موضوع سیستم پیشنهاددهنده فیلم انجام شده است.
 
-با وجود گروهی بودن موضوع پروژه، هر یک از اعضای گروه نسخه مستقل خود را پیاده‌سازی کرده‌اند. بنابراین این مخزن شامل نسخه توسعه‌یافته توسط من است و کدها، آزمایش‌ها، تحلیل داده‌ها و مستندات آن، روند پیشرفت همین نسخه را نشان می‌دهند.
+با وجود گروهی بودن موضوع پروژه، هر یک از اعضای گروه نسخه مستقل خود را پیاده‌سازی کرده‌اند. این مخزن نسخهٔ مستقل من از پروژه است که با کمک ابزارهای هوش مصنوعی (بخش ۲۰) توسعه داده شده است.
 
 ## ۱۷. نتایج و تفسیر تمرین آزمایشگاهی Lab05
 
@@ -818,9 +810,9 @@ python -m project.src.test_collaborative_filtering
 - **دلیل:** داده ساختگی از سه گروه سلیقه ساخته شده و میانگین یک خوشه، نویز کمتری از نظر ۵ همسایه دارد.
 - **نتیجه:** در این داده، روش خوشه‌ای بهتر است؛ این نتیجه لزوماً برای داده واقعی درست نیست.
 
-##۲۰. استفاده از ابزار هوش مصنوعی
-در بازبینی پروژه، فیلتر حداقل رأی، اسکریپت demo.py، نوت‌بوک‌های lab01 و lab02 و متن تفسیرهای بخش ۱۸ و ۱۹ از Claude کمک گرفته شده است.
+## ۲۰. استفاده از ابزار هوش مصنوعی
 
+این پروژه به کمک هوش مصنوعی (ChatGPT و Claude) ساخته شده است. از این ابزارها در پیاده‌سازی کدها، تحلیل و ارزیابی، بازبینی پروژه و نگارش مستندات استفاده شده است.
 ---
 
 **وضعیت پروژه:** پیاده‌سازی الگوریتم‌های اصلی، تحلیل داده‌ها، اجرای تست‌ها، تنظیم پارامترها و ارزیابی نهایی انجام شده است. توسعه قابلیت‌های پیشرفته‌تر، بهبود مدل ترکیبی و بررسی معیارهای تکمیلی ارزیابی نیز به‌عنوان مسیرهای آینده پروژه در نظر گرفته شده‌اند.
