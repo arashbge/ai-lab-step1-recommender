@@ -591,7 +591,6 @@ ai-lab-step1-recommender/
 │   │   └── test_collaborative_filtering.py
 │   │
 │   ├── notebooks/
-│   │   ├── recommender_challenge.ipynb
 │   │   └── recommender_collaborative.ipynb
 │   │
 │   └── reports/
