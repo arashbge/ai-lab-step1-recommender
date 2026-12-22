@@ -93,10 +93,9 @@ Alpha-Beta تعداد گره‌های بررسی‌شده را به میزان �
 - زمان اجرای الگوریتم‌ها به‌عنوان معیار مستقل ثبت نشده است.
 - تعداد آزمایش‌ها ۲۰۰ مورد بوده است.
 
-## ۸. فایل‌های تولیدشده
+## ۸. فایل‌های مرتبط
 
-- `nim_minimax_alphabeta.py`
-- `nim_200_experiments.csv`
-- `plot_nim_results.py`
-- `nim_average_nodes.png`
-- `nim_node_distribution.png`
+- `nim_minimax_alphabeta.py`: کد آزمایش؛ با اجرای آن فایل `nim_200_experiments.csv` ساخته می‌شود.
+- `nim_smart_vs_random.py`
+- `nim_smart_vs_smart.py`
+- `nim_smart_vs_smart.csv`
