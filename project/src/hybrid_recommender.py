@@ -167,6 +167,11 @@ class HybridRecommender:
             ~self.genre_recommender.movies["movieId"].isin(rated_movies)
         ].copy()
 
+        # Keep only movies with at least 10 ratings
+        rating_counts = self.genre_recommender.ratings["movieId"].value_counts()
+        popular_ids = rating_counts[rating_counts >= 10].index
+        candidates = candidates[candidates["movieId"].isin(popular_ids)]
+
         # Calculate Hybrid Score
         scores = []
 
@@ -183,10 +188,11 @@ class HybridRecommender:
             scores.append(score)
 
         candidates["hybrid_score"] = scores
+        candidates["rating_count"] = candidates["movieId"].map(rating_counts)
 
-        # Sort by Hybrid Score
+        # Sort by score, then by number of ratings
         recommendations = candidates.sort_values(
-            by="hybrid_score",
+            by=["hybrid_score", "rating_count"],
             ascending=False
         )
 
