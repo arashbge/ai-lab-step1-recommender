@@ -663,7 +663,7 @@ ai-lab-step1-recommender/
 ### نصب کتابخانه‌های موردنیاز
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib
+pip install -r requirements.txt
 ```
 
 دستورات زیر باید از مسیر اصلی مخزن اجرا شوند.
