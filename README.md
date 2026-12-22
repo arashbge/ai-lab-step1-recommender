@@ -687,10 +687,10 @@ python -m project.src.exploratory_data_analysis
 python -m project.src.collaborative_filtering
 ```
 
-### اجرای ارزیابی و مقایسه مدل‌ها
+### اجرای دمو
 
 ```bash
-python -m project.src.evaluate_models
+python -m project.src.demo 1
 ```
 
 ### اجرای آزمایش تنظیم K و رسم نمودار
@@ -818,7 +818,7 @@ python -m project.src.test_collaborative_filtering
 - **دلیل:** داده ساختگی از سه گروه سلیقه ساخته شده و میانگین یک خوشه، نویز کمتری از نظر ۵ همسایه دارد.
 - **نتیجه:** در این داده، روش خوشه‌ای بهتر است؛ این نتیجه لزوماً برای داده واقعی درست نیست.
 
-۲۰. استفاده از ابزار هوش مصنوعی
+##۲۰. استفاده از ابزار هوش مصنوعی
 در بازبینی پروژه، فیلتر حداقل رأی، اسکریپت demo.py، نوت‌بوک‌های lab01 و lab02 و متن تفسیرهای بخش ۱۸ و ۱۹ از Claude کمک گرفته شده است.
 
 ---
